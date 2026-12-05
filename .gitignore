@@ -1,0 +1,30 @@
+# .NET build output
+**/bin/
+**/obj/
+*.user
+*.suo
+
+# Angular / Node
+**/node_modules/
+**/dist/
+**/.angular/
+npm-debug.log*
+yarn-debug.log*
+
+# IDE and editor files
+.vs/
+.idea/
+.vscode/*
+!.vscode/extensions.json
+
+# Local settings and secrets
+appsettings.*.json
+!appsettings.example.json
+.env
+.env.*
+!.env.example
+secrets.json
+
+# OS files
+.DS_Store
+Thumbs.db
