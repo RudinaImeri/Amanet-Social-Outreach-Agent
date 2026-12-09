@@ -1,0 +1,12 @@
+@if (loading()) {
+  <div class="feedback loading"><span class="spinner"></span>Loading live data…</div>
+} @else if (error()) {
+  <div class="feedback error" role="alert">
+    <strong>We couldn’t load this.</strong><span>{{ error() }}</span>
+  </div>
+} @else if (empty()) {
+  <div class="feedback empty">
+    <span class="empty-icon">⌕</span><strong>{{ emptyTitle() }}</strong
+    ><span>{{ emptyMessage() }}</span>
+  </div>
+}

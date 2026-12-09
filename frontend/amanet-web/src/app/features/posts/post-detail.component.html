@@ -1,0 +1,39 @@
+<a class="back-link" routerLink="/posts">← Social posts</a
+><amanet-feedback [loading]="loading" [error]="error" />
+@if (post) {
+  <section class="page-heading">
+    <div>
+      <div class="eyebrow">
+        {{ post.platform }} POST
+        @if (post.isSampleData) {
+          <span class="badge sample">Sample data</span>
+        }
+      </div>
+      <h1>Post details</h1>
+      <p>Collected {{ post.collectedAtUtc | date: 'medium' }}</p>
+    </div>
+    <button class="button primary" (click)="analyze()" [disabled]="analyzing">
+      {{ analyzing ? 'Analyzing…' : 'Analyze life event' }}
+    </button>
+  </section>
+  <article class="panel post-detail">
+    <div class="eyebrow">POST CONTENT</div>
+    <p>{{ post.postText }}</p>
+    @if (post.sourceReference) {
+      <a [href]="post.sourceReference" target="_blank" rel="noopener noreferrer"
+        >Open source reference ↗</a
+      >
+    }
+    <small
+      >Published
+      {{ post.publishedAtUtc ? (post.publishedAtUtc | date: 'medium') : 'date unavailable' }}</small
+    >
+  </article>
+  <div class="notice provider-notice">
+    <b>Analysis status</b> Analysis is provided only by a configured real provider. The interface
+    does not infer or invent life events.
+  </div>
+  @if (actionError) {
+    <div class="feedback error" role="alert">{{ actionError }}</div>
+  }
+}

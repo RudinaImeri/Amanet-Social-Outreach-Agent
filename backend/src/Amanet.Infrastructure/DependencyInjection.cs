@@ -1,4 +1,7 @@
+using Amanet.Application.Abstractions.Persistence;
+using Amanet.Application.Abstractions.Providers;
 using Amanet.Infrastructure.Persistence;
+using Amanet.Infrastructure.Providers;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -18,6 +21,11 @@ public static class DependencyInjection
 
             options.UseSqlServer(connectionString);
         });
+
+        services.AddScoped<IAmanetDataStore, EfAmanetDataStore>();
+        services.AddScoped<ISocialPostSearchProvider, SocialPostSearchProviderNotConfigured>();
+        services.AddScoped<ILifeEventAnalyzer, LifeEventAnalyzerNotConfigured>();
+        services.AddScoped<IOutreachMessageGenerator, OutreachMessageGeneratorNotConfigured>();
 
         return services;
     }

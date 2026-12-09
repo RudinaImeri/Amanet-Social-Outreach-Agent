@@ -16,6 +16,7 @@
     </PackageReference>
   </ItemGroup>
   <ItemGroup>
+    <ProjectReference Include="..\..\src\Amanet.Application\Amanet.Application.csproj" />
     <ProjectReference Include="..\..\src\Amanet.Api\Amanet.Api.csproj" />
   </ItemGroup>
 </Project>

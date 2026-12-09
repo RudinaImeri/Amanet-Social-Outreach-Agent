@@ -1,0 +1,76 @@
+<section class="page-heading">
+  <div>
+    <div class="eyebrow">YOUR WORKSPACE</div>
+    <h1>Good work starts with listening.</h1>
+    <p>Review saved searches, discovered posts, and human-reviewed outreach drafts.</p>
+  </div>
+  <a class="button primary" routerLink="/queries">＋ Create a search</a>
+</section>
+<amanet-feedback [loading]="loading" [error]="error" />
+<section class="stat-grid" aria-label="Workspace overview">
+  <a class="stat-card" routerLink="/queries"
+    ><span class="stat-icon lavender">⌕</span><span class="stat-label">Search queries</span
+    ><strong>{{ queryCount ?? '—' }}</strong
+    ><small>Saved in your workspace</small></a
+  >
+  <a class="stat-card" routerLink="/posts"
+    ><span class="stat-icon blue">◷</span><span class="stat-label">Discovered posts</span
+    ><strong>{{ postCount ?? '—' }}</strong
+    ><small>Available from saved searches</small></a
+  >
+  <div class="stat-card unavailable">
+    <span class="stat-icon peach">✳</span><span class="stat-label">Life event analyses</span
+    ><strong>—</strong><small>API does not expose an analysis list</small>
+  </div>
+  <a class="stat-card" routerLink="/suggestions"
+    ><span class="stat-icon green">✉</span><span class="stat-label">Outreach suggestions</span
+    ><strong>{{ suggestionCount ?? '—' }}</strong
+    ><small>Drafts returned by the API</small></a
+  >
+</section>
+<section class="dashboard-lower">
+  <div class="panel welcome-panel">
+    <div class="panel-title">
+      <div>
+        <div class="eyebrow">HOW AMANET WORKS</div>
+        <h2>Thoughtful, with a person in control</h2>
+      </div>
+      <span class="panel-icon">✦</span>
+    </div>
+    <div class="steps">
+      <div>
+        <span>01</span>
+        <p><b>Listen</b><small>Save keywords and hashtags to search public posts.</small></p>
+      </div>
+      <div>
+        <span>02</span>
+        <p><b>Understand</b><small>Review detected life events and their context.</small></p>
+      </div>
+      <div>
+        <span>03</span>
+        <p><b>Review</b><small>Edit, approve, or reject every suggested message.</small></p>
+      </div>
+    </div>
+    <div class="notice">
+      <b>Human review is always required.</b> Approving a suggestion records your decision. Amanet
+      never sends messages.
+    </div>
+  </div>
+  <div class="panel quick-panel">
+    <div class="eyebrow">QUICK LINKS</div>
+    <h2>Pick up where you left off</h2>
+    <a routerLink="/queries"
+      ><span class="quick-icon">⌕</span
+      ><span><b>Manage search queries</b><small>Review saved searches and run one</small></span
+      ><span class="arrow">→</span></a
+    ><a routerLink="/posts"
+      ><span class="quick-icon">◷</span
+      ><span><b>Browse social posts</b><small>Inspect posts stored for a query</small></span
+      ><span class="arrow">→</span></a
+    ><a routerLink="/suggestions"
+      ><span class="quick-icon">✉</span
+      ><span><b>Review suggestions</b><small>Make the final human decision</small></span
+      ><span class="arrow">→</span></a
+    >
+  </div>
+</section>

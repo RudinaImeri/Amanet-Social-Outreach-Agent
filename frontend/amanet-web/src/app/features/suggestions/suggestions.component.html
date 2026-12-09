@@ -1,0 +1,54 @@
+<section class="page-heading">
+  <div>
+    <div class="eyebrow">HUMAN REVIEW</div>
+    <h1>Outreach suggestions</h1>
+    <p>
+      Review, edit, approve, or reject drafts. Approval records your decision and never sends a
+      message.
+    </p>
+  </div>
+</section>
+<div class="notice review-notice">
+  <span class="notice-mark">✓</span
+  ><span
+    ><b>Every message stays under human control.</b> There is no automatic sending in Amanet.
+    Approval is a review decision only.</span
+  >
+</div>
+<section class="filter-bar">
+  <label for="status">Filter by status</label
+  ><select id="status" name="status" [(ngModel)]="status" (ngModelChange)="load()">
+    <option value="">All statuses</option>
+    <option value="pendingReview">Pending review</option>
+    <option value="approved">Approved</option>
+    <option value="edited">Edited</option>
+    <option value="rejected">Rejected</option></select
+  ><span class="count">{{ suggestions.length }} suggestions</span>
+</section>
+<amanet-feedback
+  [loading]="loading"
+  [error]="error"
+  [empty]="!loading && !error && !suggestions.length"
+  emptyTitle="No suggestions found"
+  emptyMessage="Generated drafts will appear here when a message provider is configured."
+/>
+@if (suggestions.length) {
+  <section class="suggestion-list">
+    @for (suggestion of suggestions; track suggestion.id) {
+      <article class="panel suggestion-card">
+        <div class="suggestion-top">
+          <span class="badge" [class]="'badge ' + suggestion.status">{{
+            label(suggestion.status)
+          }}</span><small>{{ suggestion.createdAtUtc | date: 'mediumDate' }}</small>
+        </div>
+        <p>{{ suggestion.reviewedMessage || suggestion.suggestedMessage }}</p>
+        <div class="suggestion-bottom">
+          <small>Draft · Human review required</small
+          ><a class="button secondary small-button" [routerLink]="['/suggestions', suggestion.id]"
+            >Review draft →</a
+          >
+        </div>
+      </article>
+    }
+  </section>
+}

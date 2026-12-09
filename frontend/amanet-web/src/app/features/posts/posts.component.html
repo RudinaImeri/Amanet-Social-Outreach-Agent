@@ -1,0 +1,48 @@
+<section class="page-heading">
+  <div>
+    <div class="eyebrow">DISCOVERED CONTENT</div>
+    <h1>Social posts</h1>
+    <p>
+      Posts stored for saved search queries. Source availability depends on your provider
+      configuration.
+    </p>
+  </div>
+</section>
+<amanet-feedback
+  [loading]="loading"
+  [error]="error"
+  [empty]="!loading && !error && !posts.length"
+  emptyTitle="No posts available"
+  emptyMessage="Run a search to retrieve posts, or select a query with already stored posts."
+/>
+@if (!loading && queries.length) {
+  <section class="filter-bar">
+    <label for="query">Showing posts from</label
+    ><select id="query" name="query" [(ngModel)]="selectedQueryId" (ngModelChange)="loadPosts()">
+      <option value="">All saved queries</option>
+      @for (query of queries; track query.id) {
+        <option [value]="query.id">{{ query.queryText }}</option>
+      }</select
+    ><span class="count">{{ posts.length }} posts</span>
+  </section>
+}
+@if (posts.length) {
+  <section class="post-grid">
+    @for (post of posts; track post.id) {
+      <a class="post-card" [routerLink]="['/posts', post.id]"
+        ><span class="post-meta"
+          >{{ post.platform }}
+          @if (post.isSampleData) {
+            <span class="badge sample">Sample data</span>
+          }
+        </span>
+        <p>{{ post.postText }}</p>
+        <small>{{
+          post.publishedAtUtc
+            ? (post.publishedAtUtc | date: 'mediumDate')
+            : 'Publication date unavailable'
+        }}</small><span class="arrow">View post →</span></a
+      >
+    }
+  </section>
+}

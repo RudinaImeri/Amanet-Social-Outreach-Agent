@@ -31,21 +31,45 @@ public sealed class SocialPost
         Id = Guid.NewGuid();
     }
 
-    public Guid Id { get; private set; }
+    public Guid Id
+    {
+        get; private set;
+    }
 
-    public Guid SearchQueryId { get; private set; }
+    public Guid SearchQueryId
+    {
+        get; private set;
+    }
 
-    public string Platform { get; private set; }
+    public string Platform
+    {
+        get; private set;
+    }
 
-    public string PostText { get; private set; }
+    public string PostText
+    {
+        get; private set;
+    }
 
-    public string? SourceReference { get; private set; }
+    public string? SourceReference
+    {
+        get; private set;
+    }
 
-    public DateTimeOffset? PublishedAtUtc { get; private set; }
+    public DateTimeOffset? PublishedAtUtc
+    {
+        get; private set;
+    }
 
-    public DateTimeOffset CollectedAtUtc { get; private set; }
+    public DateTimeOffset CollectedAtUtc
+    {
+        get; private set;
+    }
 
-    public bool IsSampleData { get; private set; }
+    public bool IsSampleData
+    {
+        get; private set;
+    }
 
     private static string RequiredText(string value, string parameterName)
     {

@@ -1,0 +1,61 @@
+<a class="back-link" routerLink="/queries">← Search queries</a>
+<amanet-feedback [loading]="loading" [error]="error" />
+<amanet-feedback
+  [empty]="!!query && !loading && !posts.length"
+  emptyTitle="No posts stored for this query"
+  emptyMessage="Run the search when a social search provider is configured. The API will report if it is unavailable."
+/>
+@if (query) {
+  <section class="page-heading">
+    <div>
+      <div class="eyebrow">SAVED SEARCH</div>
+      <h1>{{ query.queryText }}</h1>
+      <p>
+        Created {{ query.createdAtUtc | date: 'medium' }} ·
+        <span class="badge" [class]="'badge ' + query.status">{{ query.status }}</span>
+      </p>
+    </div>
+    <button
+      class="button primary"
+      (click)="execute()"
+      [disabled]="running || query.status !== 'pending'"
+    >
+      {{ running ? 'Searching…' : 'Run search' }}
+    </button>
+  </section>
+  <div class="notice provider-notice">
+    <b>Provider status</b> Search requires a configured social listening provider. If unavailable,
+    the API will explain that no external request was made.
+  </div>
+  @if (execution) {
+    <div class="feedback success">
+      Search completed. {{ execution.postsFound }} posts were returned.
+    </div>
+  }
+  @if (actionError) {
+    <div class="feedback error" role="alert">{{ actionError }}</div>
+  }
+  @if (posts.length) {
+    <section class="panel table-panel">
+      <div class="table-heading">
+        <h2>Posts for this search</h2>
+        <span>{{ posts.length }} posts</span>
+      </div>
+      <div class="post-grid">
+        @for (post of posts; track post.id) {
+          <a class="post-card" [routerLink]="['/posts', post.id]"
+            ><span class="post-meta"
+              >{{ post.platform }}
+              @if (post.isSampleData) {
+                <span class="badge sample">Sample data</span>
+              }
+            </span>
+            <p>{{ post.postText }}</p>
+            <small>Collected {{ post.collectedAtUtc | date: 'mediumDate' }}</small
+            ><span class="arrow">Open post →</span></a
+          >
+        }
+      </div>
+    </section>
+  }
+}

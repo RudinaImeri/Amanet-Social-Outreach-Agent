@@ -23,19 +23,40 @@ public sealed class OutreachSuggestion
         Id = Guid.NewGuid();
     }
 
-    public Guid Id { get; private set; }
+    public Guid Id
+    {
+        get; private set;
+    }
 
-    public Guid LifeEventAnalysisId { get; private set; }
+    public Guid LifeEventAnalysisId
+    {
+        get; private set;
+    }
 
-    public string SuggestedMessage { get; private set; }
+    public string SuggestedMessage
+    {
+        get; private set;
+    }
 
-    public ReviewStatus Status { get; private set; }
+    public ReviewStatus Status
+    {
+        get; private set;
+    }
 
-    public string? ReviewedMessage { get; private set; }
+    public string? ReviewedMessage
+    {
+        get; private set;
+    }
 
-    public DateTimeOffset CreatedAtUtc { get; private set; }
+    public DateTimeOffset CreatedAtUtc
+    {
+        get; private set;
+    }
 
-    public DateTimeOffset? ReviewedAtUtc { get; private set; }
+    public DateTimeOffset? ReviewedAtUtc
+    {
+        get; private set;
+    }
 
     public void Approve()
     {

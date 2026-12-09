@@ -1,9 +1,25 @@
+using System.Text.Json;
+using System.Text.Json.Serialization;
+using Amanet.Api.Endpoints;
+using Amanet.Api.Errors;
+using Amanet.Application.LifeEvents;
+using Amanet.Application.Outreach;
+using Amanet.Application.SearchQueries;
+using Amanet.Application.SocialPosts;
 using Amanet.Infrastructure;
 using Microsoft.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddInfrastructure(builder.Configuration.GetConnectionString("AmanetDatabase"));
+builder.Services.AddScoped<SearchQueryService>();
+builder.Services.AddScoped<SocialPostService>();
+builder.Services.AddScoped<LifeEventAnalysisService>();
+builder.Services.AddScoped<OutreachSuggestionService>();
+builder.Services.AddExceptionHandler<ApiExceptionHandler>();
+builder.Services.AddProblemDetails();
+builder.Services.ConfigureHttpJsonOptions(options =>
+    options.SerializerOptions.Converters.Add(new JsonStringEnumConverter(JsonNamingPolicy.CamelCase)));
 builder.Services.AddEndpointsApiExplorer();
 builder.Services.AddSwaggerGen(options =>
 {
@@ -17,6 +33,8 @@ builder.Services.AddSwaggerGen(options =>
 
 var app = builder.Build();
 
+app.UseExceptionHandler();
+
 if (app.Environment.IsDevelopment())
 {
     app.UseSwagger();
@@ -28,6 +46,11 @@ if (app.Environment.IsDevelopment())
 
 app.MapGet("/health", () => Results.Ok(new { status = "ok" }))
     .WithName("HealthCheck");
+
+app.MapSearchQueryEndpoints();
+app.MapSocialPostEndpoints();
+app.MapLifeEventAnalysisEndpoints();
+app.MapOutreachSuggestionEndpoints();
 
 app.Run();
 

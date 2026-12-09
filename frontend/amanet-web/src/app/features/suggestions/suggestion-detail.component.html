@@ -1,0 +1,60 @@
+<a class="back-link" routerLink="/suggestions">← Outreach suggestions</a
+><amanet-feedback [loading]="loading" [error]="error" />
+@if (suggestion) {
+  <section class="page-heading">
+    <div>
+      <div class="eyebrow">DRAFT REVIEW</div>
+      <h1>Outreach suggestion</h1>
+      <p>
+        Created {{ suggestion.createdAtUtc | date: 'medium' }} ·
+        <span class="badge" [class]="'badge ' + suggestion.status">{{
+          label(suggestion.status)
+        }}</span>
+      </p>
+    </div>
+  </section>
+  <div class="notice review-notice">
+    <span class="notice-mark">✓</span
+    ><span
+      ><b>Human review required.</b> Approving records your decision only. This application does not
+      send messages automatically.</span
+    >
+  </div>
+  <section class="panel editor-panel">
+    <div class="eyebrow">MESSAGE DRAFT</div>
+    <label for="message">Review or edit the suggested message</label
+    ><textarea
+      id="message"
+      name="message"
+      [(ngModel)]="message"
+      maxlength="5000"
+      rows="8"
+      [disabled]="closed()"
+    ></textarea>
+    <div class="editor-footer">
+      <span>{{ message.length }} / 5000 characters</span>
+      @if (!closed()) {
+        <div class="button-row">
+          <button
+            class="button secondary"
+            (click)="saveEdit()"
+            [disabled]="busy || !message.trim()"
+          >
+            Save edit</button
+          ><button class="button danger" (click)="reject()" [disabled]="busy">Reject</button
+          ><button class="button primary" (click)="approve()" [disabled]="busy">
+            Approve draft
+          </button>
+        </div>
+      } @else {
+        <span>This suggestion has been {{ label(suggestion.status).toLowerCase() }}.</span>
+      }
+    </div>
+  </section>
+  @if (actionMessage) {
+    <div class="feedback success">{{ actionMessage }}</div>
+  }
+  @if (actionError) {
+    <div class="feedback error" role="alert">{{ actionError }}</div>
+  }
+}

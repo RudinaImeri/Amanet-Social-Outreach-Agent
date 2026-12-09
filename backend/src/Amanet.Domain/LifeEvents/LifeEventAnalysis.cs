@@ -38,15 +38,33 @@ public sealed class LifeEventAnalysis
         Id = Guid.NewGuid();
     }
 
-    public Guid Id { get; private set; }
+    public Guid Id
+    {
+        get; private set;
+    }
 
-    public Guid SocialPostId { get; private set; }
+    public Guid SocialPostId
+    {
+        get; private set;
+    }
 
-    public LifeEventType LifeEventType { get; private set; }
+    public LifeEventType LifeEventType
+    {
+        get; private set;
+    }
 
-    public decimal Confidence { get; private set; }
+    public decimal Confidence
+    {
+        get; private set;
+    }
 
-    public string Rationale { get; private set; }
+    public string Rationale
+    {
+        get; private set;
+    }
 
-    public DateTimeOffset AnalyzedAtUtc { get; private set; }
+    public DateTimeOffset AnalyzedAtUtc
+    {
+        get; private set;
+    }
 }

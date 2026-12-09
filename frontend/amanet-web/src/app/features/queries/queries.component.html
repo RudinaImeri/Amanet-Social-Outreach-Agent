@@ -1,0 +1,54 @@
+<section class="page-heading">
+  <div>
+    <div class="eyebrow">LISTENING</div>
+    <h1>Search queries</h1>
+    <p>Save keywords or hashtags, then execute a search when a provider is configured.</p>
+  </div>
+</section>
+<amanet-feedback
+  [loading]="loading"
+  [error]="error"
+  [empty]="!loading && !error && queries.length === 0"
+  emptyTitle="No searches saved"
+  emptyMessage="Create a keyword or hashtag query to get started."
+/>
+<section class="panel create-panel">
+  <div>
+    <div class="eyebrow">NEW SEARCH</div>
+    <h2>Add a keyword or hashtag</h2>
+  </div>
+  <form (ngSubmit)="create()">
+    <input
+      name="queryText"
+      [(ngModel)]="queryText"
+      required
+      maxlength="500"
+      placeholder="e.g. #newchapter or starting a business"
+    /><button class="button primary" [disabled]="saving || !queryText.trim()">
+      {{ saving ? 'Saving…' : 'Save query' }}
+    </button>
+  </form>
+</section>
+@if (!loading && !error && queries.length) {
+  <section class="panel table-panel">
+    <div class="table-heading">
+      <h2>Your saved queries</h2>
+      <span>{{ queries.length }} total</span>
+    </div>
+    <div class="query-list">
+      @for (query of queries; track query.id) {
+        <a class="query-row" [routerLink]="['/queries', query.id]"
+          ><span class="search-symbol">⌕</span
+          ><span class="query-name"
+            ><b>{{ query.queryText }}</b
+            ><small>Added {{ query.createdAtUtc | date: 'mediumDate' }}</small></span
+          ><span class="badge" [class]="'badge ' + query.status">{{ query.status }}</span
+          ><span class="arrow">→</span></a
+        >
+      }
+    </div>
+  </section>
+}
+@if (actionError) {
+  <div class="feedback error" role="alert">{{ actionError }}</div>
+}

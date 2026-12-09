@@ -15,13 +15,25 @@ public sealed class SearchQuery
         Status = SearchQueryStatus.Pending;
     }
 
-    public Guid Id { get; private set; }
+    public Guid Id
+    {
+        get; private set;
+    }
 
-    public string QueryText { get; private set; }
+    public string QueryText
+    {
+        get; private set;
+    }
 
-    public DateTimeOffset CreatedAtUtc { get; private set; }
+    public DateTimeOffset CreatedAtUtc
+    {
+        get; private set;
+    }
 
-    public SearchQueryStatus Status { get; private set; }
+    public SearchQueryStatus Status
+    {
+        get; private set;
+    }
 
     public void MarkCompleted()
     {

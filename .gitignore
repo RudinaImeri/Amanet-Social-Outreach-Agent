@@ -1,15 +1,22 @@
 # .NET build output
 **/bin/
 **/obj/
+**/TestResults/
+**/coverage/
 *.user
 *.suo
+*.log
+*.tmp
 
 # Angular / Node
 **/node_modules/
 **/dist/
 **/.angular/
+**/.vite/
+**/.cache/
 npm-debug.log*
 yarn-debug.log*
+pnpm-debug.log*
 
 # IDE and editor files
 .vs/
@@ -24,6 +31,12 @@ appsettings.*.json
 .env.*
 !.env.example
 secrets.json
+*.secrets.json
+*.local.json
+*.pfx
+
+# PowerShell's per-user module analysis cache accidentally created in the repo
+/Microsoft/Windows/PowerShell/ModuleAnalysisCache
 
 # OS files
 .DS_Store
