@@ -30,7 +30,12 @@ public sealed class LifeEventAnalysisService(IAmanetDataStore dataStore, ILifeEv
             throw new ExternalProviderException("life event analysis", exception);
         }
 
-        var analysis = new LifeEventAnalysis(post.Id, draft.LifeEventType, draft.Confidence, draft.Rationale);
+        var analysis = new LifeEventAnalysis(
+            post.Id,
+            draft.LifeEventType,
+            draft.Confidence,
+            draft.Rationale,
+            draft.RelevantContext);
         await dataStore.AddLifeEventAnalysisAsync(analysis, cancellationToken);
         return analysis;
     }

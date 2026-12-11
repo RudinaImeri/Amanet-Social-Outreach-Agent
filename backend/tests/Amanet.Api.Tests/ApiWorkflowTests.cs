@@ -158,7 +158,12 @@ public sealed class ApiWorkflowTests
     {
         var store = new InMemoryAmanetDataStore();
         var post = new SocialPost(Guid.NewGuid(), "example", "A post for a reviewed suggestion.");
-        var analysis = new LifeEventAnalysis(post.Id, LifeEventType.NewBaby, 0.9m, "Seeded by an API test.");
+        var analysis = new LifeEventAnalysis(
+            post.Id,
+            LifeEventType.NewBaby,
+            0.9m,
+            "Seeded by an API test.",
+            "The post explicitly mentions a new child.");
         suggestion = new OutreachSuggestion(analysis.Id, "A test-only draft.");
         store.Seed(post);
         store.Seed(analysis);

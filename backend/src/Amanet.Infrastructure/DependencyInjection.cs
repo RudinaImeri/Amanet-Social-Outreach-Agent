@@ -9,7 +9,11 @@ namespace Amanet.Infrastructure;
 
 public static class DependencyInjection
 {
-    public static IServiceCollection AddInfrastructure(this IServiceCollection services, string? connectionString)
+    public static IServiceCollection AddInfrastructure(
+        this IServiceCollection services,
+        string? connectionString,
+        string? openAiApiKey = null,
+        string? openAiModel = null)
     {
         services.AddDbContext<ApplicationDbContext>(options =>
         {
@@ -24,8 +28,18 @@ public static class DependencyInjection
 
         services.AddScoped<IAmanetDataStore, EfAmanetDataStore>();
         services.AddScoped<ISocialPostSearchProvider, SocialPostSearchProviderNotConfigured>();
-        services.AddScoped<ILifeEventAnalyzer, LifeEventAnalyzerNotConfigured>();
-        services.AddScoped<IOutreachMessageGenerator, OutreachMessageGeneratorNotConfigured>();
+        if (string.IsNullOrWhiteSpace(openAiApiKey))
+        {
+            services.AddScoped<ILifeEventAnalyzer, LifeEventAnalyzerNotConfigured>();
+            services.AddScoped<IOutreachMessageGenerator, OutreachMessageGeneratorNotConfigured>();
+        }
+        else
+        {
+            services.AddSingleton<IOpenAiChatCompletionClient>(_ =>
+                new OpenAiChatCompletionClient(openAiApiKey, openAiModel ?? "gpt-4o-mini"));
+            services.AddScoped<ILifeEventAnalyzer, OpenAiLifeEventAnalyzer>();
+            services.AddScoped<IOutreachMessageGenerator, OpenAiOutreachMessageGenerator>();
+        }
 
         return services;
     }

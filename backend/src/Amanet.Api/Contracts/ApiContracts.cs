@@ -45,6 +45,7 @@ public sealed record LifeEventAnalysisResponse(
     LifeEventType LifeEventType,
     decimal Confidence,
     string Rationale,
+    string RelevantContext,
     DateTimeOffset AnalyzedAtUtc);
 
 public sealed record OutreachSuggestionResponse(

@@ -39,7 +39,12 @@ public sealed class DomainEntityTests
     public void LifeEventAnalysis_RejectsConfidenceOutsideZeroToOne(decimal confidence)
     {
         Assert.Throws<ArgumentOutOfRangeException>(() =>
-            new LifeEventAnalysis(Guid.NewGuid(), LifeEventType.NewBaby, confidence, "Evidence from the post."));
+            new LifeEventAnalysis(
+                Guid.NewGuid(),
+                LifeEventType.NewBaby,
+                confidence,
+                "Evidence from the post.",
+                "The post explicitly describes this event."));
     }
 
     [Fact]

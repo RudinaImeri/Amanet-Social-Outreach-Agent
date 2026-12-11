@@ -8,4 +8,8 @@ public interface ILifeEventAnalyzer
     Task<LifeEventAnalysisDraft> AnalyzeAsync(SocialPost post, CancellationToken cancellationToken);
 }
 
-public sealed record LifeEventAnalysisDraft(LifeEventType LifeEventType, decimal Confidence, string Rationale);
+public sealed record LifeEventAnalysisDraft(
+    LifeEventType LifeEventType,
+    decimal Confidence,
+    string Rationale,
+    string RelevantContext);

@@ -11,7 +11,10 @@ using Microsoft.OpenApi;
 
 var builder = WebApplication.CreateBuilder(args);
 
-builder.Services.AddInfrastructure(builder.Configuration.GetConnectionString("AmanetDatabase"));
+builder.Services.AddInfrastructure(
+    builder.Configuration.GetConnectionString("AmanetDatabase"),
+    builder.Configuration["OpenAI:ApiKey"],
+    builder.Configuration["OpenAI:Model"]);
 builder.Services.AddScoped<SearchQueryService>();
 builder.Services.AddScoped<SocialPostService>();
 builder.Services.AddScoped<LifeEventAnalysisService>();

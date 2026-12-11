@@ -37,6 +37,11 @@ internal sealed class LifeEventAnalysisConfiguration : IEntityTypeConfiguration<
             .HasMaxLength(4_000)
             .IsRequired();
 
+        builder.Property(analysis => analysis.RelevantContext)
+            .HasColumnName("relevant_context")
+            .HasMaxLength(2_000)
+            .IsRequired();
+
         builder.Property(analysis => analysis.AnalyzedAtUtc)
             .HasColumnName("analyzed_at_utc")
             .HasColumnType("datetimeoffset")

@@ -48,6 +48,12 @@ namespace Amanet.Infrastructure.Persistence.Migrations
                         .HasColumnType("nvarchar(4000)")
                         .HasColumnName("rationale");
 
+                    b.Property<string>("RelevantContext")
+                        .IsRequired()
+                        .HasMaxLength(2000)
+                        .HasColumnType("nvarchar(2000)")
+                        .HasColumnName("relevant_context");
+
                     b.Property<Guid>("SocialPostId")
                         .HasColumnType("uniqueidentifier")
                         .HasColumnName("social_post_id");

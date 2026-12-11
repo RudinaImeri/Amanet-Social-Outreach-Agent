@@ -17,7 +17,7 @@ internal static class ApiResponseMappings
 
     public static LifeEventAnalysisResponse ToResponse(LifeEventAnalysis analysis) =>
         new(analysis.Id, analysis.SocialPostId, analysis.LifeEventType, analysis.Confidence,
-            analysis.Rationale, analysis.AnalyzedAtUtc);
+            analysis.Rationale, analysis.RelevantContext, analysis.AnalyzedAtUtc);
 
     public static OutreachSuggestionResponse ToResponse(OutreachSuggestion suggestion) =>
         new(suggestion.Id, suggestion.LifeEventAnalysisId, suggestion.SuggestedMessage, suggestion.Status,

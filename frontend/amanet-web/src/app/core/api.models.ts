@@ -26,6 +26,7 @@ export interface LifeEventAnalysis {
   lifeEventType: LifeEventType;
   confidence: number;
   rationale: string;
+  relevantContext: string;
   analyzedAtUtc: string;
 }
 

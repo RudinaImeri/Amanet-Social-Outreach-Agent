@@ -5,13 +5,15 @@ public sealed class LifeEventAnalysis
     private LifeEventAnalysis()
     {
         Rationale = string.Empty;
+        RelevantContext = string.Empty;
     }
 
     public LifeEventAnalysis(
         Guid socialPostId,
         LifeEventType lifeEventType,
         decimal confidence,
-        string rationale)
+        string rationale,
+        string relevantContext)
     {
         if (socialPostId == Guid.Empty)
         {
@@ -29,11 +31,23 @@ public sealed class LifeEventAnalysis
         }
 
         ArgumentException.ThrowIfNullOrWhiteSpace(rationale);
+        ArgumentException.ThrowIfNullOrWhiteSpace(relevantContext);
+
+        if (rationale.Trim().Length > 4_000)
+        {
+            throw new ArgumentException("Rationale cannot exceed 4,000 characters.", nameof(rationale));
+        }
+
+        if (relevantContext.Trim().Length > 2_000)
+        {
+            throw new ArgumentException("Relevant context cannot exceed 2,000 characters.", nameof(relevantContext));
+        }
 
         SocialPostId = socialPostId;
         LifeEventType = lifeEventType;
         Confidence = confidence;
         Rationale = rationale.Trim();
+        RelevantContext = relevantContext.Trim();
         AnalyzedAtUtc = DateTimeOffset.UtcNow;
         Id = Guid.NewGuid();
     }
@@ -59,6 +73,11 @@ public sealed class LifeEventAnalysis
     }
 
     public string Rationale
+    {
+        get; private set;
+    }
+
+    public string RelevantContext
     {
         get; private set;
     }
